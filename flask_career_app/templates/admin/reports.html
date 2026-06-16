@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Reports & Analytics{% endblock %}
+{% block content %}
+<h3 class="mb-4"><i class="bi bi-bar-chart me-2"></i>Reports & Analytics</h3>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-4">
+    <div class="card border-0 shadow-sm p-3">
+      <div class="text-muted small">Total skill assessments</div>
+      <div class="fs-2 fw-bold">{{ total_assessments }}</div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card border-0 shadow-sm p-3">
+      <div class="text-muted small">Average self-rated score</div>
+      <div class="fs-2 fw-bold">{{ avg_score }} <small class="fs-6">/ 5</small></div>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-6 mb-4">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h5 class="mb-3">Top AI-recommended careers</h5>
+        {% if top_careers %}
+          <ul class="list-group list-group-flush">
+            {% for title, count in top_careers %}
+              <li class="list-group-item d-flex justify-content-between">
+                <span>{{ title }}</span>
+                <span class="badge bg-primary">{{ count }}</span>
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="text-muted small mb-0">No recommendations generated yet.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6 mb-4">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h5 class="mb-3">Most-applied internships</h5>
+        {% if top_internships %}
+          <ul class="list-group list-group-flush">
+            {% for title, count in top_internships %}
+              <li class="list-group-item d-flex justify-content-between">
+                <span>{{ title }}</span>
+                <span class="badge bg-success">{{ count }}</span>
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="text-muted small mb-0">No applications yet.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Internships{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3 class="mb-0"><i class="bi bi-briefcase me-2"></i>Internships for you</h3>
+  <form class="d-flex" method="get">
+    <input class="form-control me-2" type="search" name="q" placeholder="Search title, company, skill"
+           value="{{ q }}">
+    <button class="btn btn-outline-primary">Search</button>
+  </form>
+</div>
+
+<p class="text-muted small">Ranked by skill overlap with your profile.</p>
+
+<div class="row">
+  {% for it, match in ranked %}
+    <div class="col-md-6 mb-3">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <h5 class="mb-1">{{ it.title }}</h5>
+              <p class="text-muted small mb-2">
+                <i class="bi bi-building me-1"></i>{{ it.company }} ·
+                <i class="bi bi-geo-alt me-1"></i>{{ it.location or 'N/A' }} ·
+                {{ it.mode or '' }}
+              </p>
+            </div>
+            <span class="badge bg-{{ 'success' if match>=60 else ('warning' if match>=30 else 'secondary') }}">
+              {{ match }}% match
+            </span>
+          </div>
+          <p class="small mb-2">{{ it.description }}</p>
+          <p class="small mb-2">
+            <strong>Skills:</strong> {{ it.required_skills }}<br>
+            <strong>Duration:</strong> {{ it.duration }} · <strong>Stipend:</strong> {{ it.stipend }}
+          </p>
+          <div class="d-flex gap-2">
+            {% if it.id in applied_ids %}
+              <button class="btn btn-success btn-sm" disabled>
+                <i class="bi bi-check2-circle me-1"></i>Applied
+              </button>
+            {% else %}
+              <form method="post"
+                    action="{{ url_for('student.apply_internship', internship_id=it.id) }}">
+                <button class="btn btn-primary btn-sm">Apply</button>
+              </form>
+            {% endif %}
+            {% if it.apply_url %}
+              <a href="{{ it.apply_url }}" target="_blank" class="btn btn-outline-secondary btn-sm">
+                <i class="bi bi-box-arrow-up-right me-1"></i>External link
+              </a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  {% else %}
+    <div class="col-12">
+      <div class="alert alert-info">No internships available yet.</div>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

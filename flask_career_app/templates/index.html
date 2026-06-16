@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}CareerPilot — AI Career Guidance{% endblock %}
+{% block content %}
+<div class="row align-items-center hero py-5">
+  <div class="col-lg-6">
+    <h1 class="display-4 fw-bold mb-3">Find the career that fits <span class="text-primary">you</span>.</h1>
+    <p class="lead text-secondary">
+      Tell us your skills, interests and academics — our AI counsellor (Claude Sonnet 4.5)
+      maps your profile to top career paths, surfaces skill gaps and recommends
+      internships you'll actually qualify for.
+    </p>
+    <div class="d-flex gap-2 mt-4">
+      <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-lg">
+        Get Started <i class="bi bi-arrow-right ms-1"></i>
+      </a>
+      <a href="{{ url_for('auth.login') }}" class="btn btn-outline-primary btn-lg">
+        I already have an account
+      </a>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="row g-3 mt-4">
+      <div class="col-6">
+        <div class="card border-0 shadow-sm h-100 p-3">
+          <i class="bi bi-graph-up-arrow text-primary fs-1"></i>
+          <h6 class="mt-2 mb-1">Career match</h6>
+          <p class="small text-muted mb-0">AI-ranked top careers with fit scores.</p>
+        </div>
+      </div>
+      <div class="col-6">
+        <div class="card border-0 shadow-sm h-100 p-3">
+          <i class="bi bi-clipboard-check text-success fs-1"></i>
+          <h6 class="mt-2 mb-1">Skill gap</h6>
+          <p class="small text-muted mb-0">Know exactly what to learn next.</p>
+        </div>
+      </div>
+      <div class="col-6">
+        <div class="card border-0 shadow-sm h-100 p-3">
+          <i class="bi bi-briefcase text-warning fs-1"></i>
+          <h6 class="mt-2 mb-1">Internships</h6>
+          <p class="small text-muted mb-0">Personalised by skill overlap.</p>
+        </div>
+      </div>
+      <div class="col-6">
+        <div class="card border-0 shadow-sm h-100 p-3">
+          <i class="bi bi-book text-info fs-1"></i>
+          <h6 class="mt-2 mb-1">Learning paths</h6>
+          <p class="small text-muted mb-0">Curated courses for each skill.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

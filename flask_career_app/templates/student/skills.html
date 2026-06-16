@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Skill Assessment{% endblock %}
+{% block content %}
+<h3 class="mb-3"><i class="bi bi-clipboard-check me-2"></i>Skill Assessment</h3>
+<p class="text-muted">Rate yourself honestly on a 1–5 scale. 1 = beginner, 5 = expert.</p>
+
+{% if last %}
+  <div class="alert alert-info small">
+    Last submitted: {{ last.created_at.strftime('%d %b %Y, %H:%M') }} · avg score
+    <strong>{{ "%.2f"|format(last.score) }}</strong> / 5
+  </div>
+{% endif %}
+
+<form method="post" class="card border-0 shadow-sm p-4">
+  {% for skill in quiz_skills %}
+    <div class="mb-3">
+      <label class="form-label fw-semibold">{{ skill }}</label>
+      <div class="d-flex gap-3 flex-wrap">
+        {% for v in range(1, 6) %}
+          <div class="form-check">
+            <input class="form-check-input" type="radio"
+                   name="skill_{{ skill }}" id="s_{{ skill }}_{{ v }}" value="{{ v }}"
+                   {% if last_answers.get(skill) == v or (not last_answers and v==1) %}checked{% endif %}>
+            <label class="form-check-label" for="s_{{ skill }}_{{ v }}">{{ v }}</label>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  {% endfor %}
+  <button class="btn btn-primary"><i class="bi bi-send me-1"></i>Submit assessment</button>
+</form>
+{% endblock %}

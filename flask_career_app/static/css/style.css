@@ -1,0 +1,11 @@
+/* CareerPilot — minimal custom styles on top of Bootstrap 5 */
+body { font-family: 'Segoe UI', 'Inter', sans-serif; }
+.hero h1 { letter-spacing: -0.02em; }
+.card { border-radius: 12px; }
+.navbar-brand { letter-spacing: -0.01em; }
+.alert { border-radius: 10px; }
+.progress { border-radius: 6px; }
+.badge { font-weight: 500; }
+
+.list-group-item h6 { font-size: 0.95rem; }
+table thead th { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; }

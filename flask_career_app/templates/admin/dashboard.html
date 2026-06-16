@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<h3 class="mb-4"><i class="bi bi-speedometer2 me-2"></i>Admin Dashboard</h3>
+
+<div class="row g-3">
+  {% for label, value, icon, color in [
+      ('Students', stats.users, 'people', 'primary'),
+      ('Internships', stats.internships, 'briefcase', 'success'),
+      ('Applications', stats.applications, 'send-check', 'warning'),
+      ('AI Recommendations', stats.recommendations, 'stars', 'info'),
+      ('Resources', stats.resources, 'book', 'secondary')
+  ] %}
+    <div class="col-md-3 col-sm-6">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body d-flex align-items-center">
+          <div class="bg-{{ color }} bg-opacity-10 text-{{ color }} rounded p-3 me-3">
+            <i class="bi bi-{{ icon }} fs-3"></i>
+          </div>
+          <div>
+            <div class="text-muted small">{{ label }}</div>
+            <div class="fs-3 fw-bold">{{ value }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+
+<div class="mt-4">
+  <a class="btn btn-primary" href="{{ url_for('admin.internships') }}">
+    <i class="bi bi-plus-circle me-1"></i>Add internship
+  </a>
+  <a class="btn btn-outline-primary" href="{{ url_for('admin.reports') }}">
+    <i class="bi bi-bar-chart me-1"></i>View reports
+  </a>
+</div>
+{% endblock %}

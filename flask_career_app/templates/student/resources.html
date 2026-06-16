@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Learning Resources{% endblock %}
+{% block content %}
+<h3 class="mb-3"><i class="bi bi-book me-2"></i>Learning Resources</h3>
+<p class="text-muted">Curated courses, books and tutorials grouped by skill.</p>
+
+<div class="table-responsive">
+  <table class="table table-hover align-middle">
+    <thead class="table-light">
+      <tr><th>Skill</th><th>Title</th><th>Provider</th><th>Level</th><th></th></tr>
+    </thead>
+    <tbody>
+      {% for r in items %}
+      <tr>
+        <td><span class="badge bg-primary">{{ r.skill_tag }}</span></td>
+        <td>{{ r.title }}</td>
+        <td>{{ r.provider }}</td>
+        <td><span class="badge bg-secondary">{{ r.level }}</span></td>
+        <td><a href="{{ r.url }}" target="_blank" class="btn btn-sm btn-outline-primary">Open</a></td>
+      </tr>
+      {% else %}
+      <tr><td colspan="5" class="text-center text-muted">No resources yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
